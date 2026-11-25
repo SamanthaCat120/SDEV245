@@ -1,37 +1,34 @@
 This repository is to hold projects created for SDEV 245. 
 
-The first project is a Role-Based Access Control example to show the hard-coded admin and user permissions check.
+## Project 1 - Role-Based Access Control
 
-CIA stands for Confidentiality, Integrity, and Availability. Confidentiality protects information from unauthorized access. Integrity protects information from unautorized changes. Availability ensures authorized users can access information and systems when needed.
+The first project shows user and admin access checks using hardcoded logic, to demonstrate Role Based Access Control.
 
-Because Bob has the role of a regular user, preventing him from accessing administrative functions helps maintain
-confidentiality by restricting access to information and resources above his authorization level.
+### Confidentiality, Integrity, and Availability
+Confidentiality, Integrity and Availability. Confidentiality means users can’t access information they’re not authorized to see. Integrity means users can’t modify information they’re not authorized to change. Availability means users can’t be denied access to information they’re authorized to see.
 
-The second project is a symmetric and asymmetric encryption demonstration using Python. The program uses AES-GCM for symmetric encryption and RSA for asymmetric encryption. Both methods encrypt and decrypt the same plaintext message to demonstrate how each
-algorithm works.
-AES-GCM uses a single secret key for both the encryption and decryption processes. RSA uses a public key to encrypt the message and a private key to decrypt it. It also verifies the decrypted message matches the original message. For educational purposes,
-the program can display the encryption keys when SHOW_KEYS is set to True.
-AES is faster and can handle large amounts of data, whereas RSA is slower, and meant to handle smaller amounts of data. The RSA encryption solves the problem of needing to share a single secret key.
+Since Bob is a user, his restriction to access admin functions helps protect the confidentiality of other users’ information.
+The second project uses Python to implement both symmetric and asymmetric encryption. In the symmetric encryption example the message is encrypted and decrypted using the same secret key with the AES-GCM algorithm. In the asymmetric example the message is encrypted with the RSA public key and decrypted with the RSA private key. RSA also includes the functionality to check if the decrypted message is the same as the original message. To help the user understand how these algorithms work encryption keys can be displayed by setting the ‘SHOW_KEYS’ variable to true. Compared to AES, RSA is slow and is more appropriate to be used with short messages. To solve the security issue of sharing a secret key with the other party, RSA can be used to encipher the message with a public key and the recipient can use their private key to decipher the message.
 
-The third project consists of three Python files: one demonstrates SHA-256 hashing of text and files, another demonstrates encryption and decryption using a simple Caesar cipher, and the third demonstrates creating and verifying digital signatures using RSA.
+## Project 2 - Symmetric and Asymmetric Encryption
+
+The third project consists of three Python programs. One implements encryption and decryption using Caesar cipher, another implements signature creation and verification using RSA, and the third implements hashing of files and texts using SHA-256.
+
+## Project 3 - Using Python: SHA-256 Hashing, Encryption/Decryption, Verifying Digital Signatures
+
+The program uses AES-GCM with a randomly generated 256 bit secret key to protect the confidentiality of the message.  The program compares the hash of the original message to the hash of the decrypted message to ensure the message was not modified during transmission.
 
 ## Project 4 - Secure Message Encryption and Integrity Verification
 
-This project demonstrates symmetric encryption and integrity
-verification using Python. The program accepts a message from
-the user, generates a SHA-256 hash of the message, encrypts
-and decrypts the message using AES-GCM, and verifies the
-integrity of the message by comparing the original and
-decrypted message hashes.
+This project uses symmetric encryption using AESGCM and SHA-256 Hashing. 
 
 ### Confidentiality, Integrity, and Availability
+Availability of the message is protected as authorized users may access the message at any time, but the message itself is not stored.
 
-Confidentiality: To prevent unauthorized persons from reading the message, the program encrypts the message using AES-GCM with a randomly generated 256-bit secret key.
+To generate the secret key and nonce, the program uses the system’s random number generator. Since the secret key is randomly generated and unique to each session, guessing it would require first discovering the key. Further, brute forcing it would be nearly impossible because of the length and randomness of the key. The nonce, like the secret key, is also randomly generated with each use of the encryption function to increase security.  Each time the function is called, a unique ciphertext is created to encrypt the message. These ensure confidentiality.
 
-Integrity: To verify that the message has not been altered during the encryption and decryption process, the program compares the hash of the original message to the hash of the decrypted message to make sure that they match.
-
-Availability: The original message is available to authorized users through decryption using the correct secret key and nonce. However, the program does not implement permanent storage or backups to ensure long-term availability.
+Integrity is verified by the comparison of the originally hashed message and the hashing of the decrypted message.
 
 ### Entropy and Key Generation
 
-The program uses two sources of cryptographically secure randomness, the 256-bit secret key and the nonce. By having the secret key randomly generated, it makes it more difficult to hack because it's not stagnate and sitting there, waiting to be discovered.The high entropy of the randomly generated key makes it resistant to guessing and brute-force attacks. Additionally, the program generates a random 12-byte nonce using os.urandom(). Using a different nonce for each encryption ensures that identical messages encrypted with the same secret key produce different ciphertext. This helps prevent security vulnerabilities associated with nonce reuse.  
+The program creates a random nonce of length 12 bytes using os.urandom(). Use of a different nonce each time the encryption function is called ensures the same message is not encrypted in the same way each time.
