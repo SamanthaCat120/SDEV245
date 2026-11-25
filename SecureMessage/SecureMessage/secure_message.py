@@ -3,7 +3,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 import hashlib
 
 
-# Accept a message from the user
+# Get message from the user
 
 message = input("Enter a message to encrypt: ").encode()
 
@@ -21,12 +21,12 @@ aesgcm = AESGCM(secret_key)
 
 nonce = os.urandom(12)
 
-# Encrypt the message and store results in a variable named ciphertext
+# Encrypt the message and store results in a variable
 
 ciphertext = aesgcm.encrypt(nonce, message, None)
 print("Encrypted message:", ciphertext)
 
-# Decrypt the message+
+# Decrypt the message
 
 decrypted_message = aesgcm.decrypt(nonce, ciphertext, None)
 print("Decrypted message:", decrypted_message.decode())
