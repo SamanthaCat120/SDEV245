@@ -1,3 +1,11 @@
+// Original code snippet
+
+// if (inputPassword.equals(user.getPassword())) { 
+//     // Login success
+// }
+
+// Corrected code snippet
+
 if (inputPassword.equals(user.getPassword())) { 
     // Login success
 }

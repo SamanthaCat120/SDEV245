@@ -1,1 +1,7 @@
+<!-- Original code snippet:
+
+<script src="https://cdn.example.com/lib.js"></script> -->
+
+<!-- Corrected code snippet: -->
+
 <script src="https://cdn.example.com/lib.js"></script>
