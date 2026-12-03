@@ -1,4 +1,27 @@
+/* Original Code Snippet
 app.get('/profile/:userId', (req, res) => {
+    User.findById(req.params.userId, (err, user) => {
+        if (err) return res.status(500).send(err);
+        res.json(user);
+    });
+});
+*/
+
+//Corrected Code Snippet
+
+//make sure user is authenticated
+app.get('/profile/:userId', (req, res) => {
+
+    // Make sure user is authenticated
+    if (!req.user) {
+        return res.status(401).send('Unauthorized');
+    }
+
+    // Make sure user is authorized to access the requested resource
+    if (req.user.id !== req.params.userId) {
+        return res.status(403).send('Access denied');
+    }
+
     User.findById(req.params.userId, (err, user) => {
         if (err) return res.status(500).send(err);
         res.json(user);
