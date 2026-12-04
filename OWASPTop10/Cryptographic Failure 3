@@ -9,9 +9,42 @@
 
 // Corrected Code Snippet:
 
+import java.security.SecureRandom;
+import java.security.NoSuchAlgorithmException;
+
+
+
 public String hashPassword(String password) throws NoSuchAlgorithmException {
-    MessageDigest md = MessageDigest.getInstance("MD5");
-    md.update(password.getBytes());
-    byte[] digest = md.digest();
-    return DatatypeConverter.printHexBinary(digest);
+    // Generate a random salt
+
+    byte[] salt = new byte[16];
+    SecureRandom sr = new SecureRandom();
+    sr.nextBytes(salt);
+    
+    // Use a strong hashing algorithm with a high number of iterations
+    int iterations = 600000;
+    int keyLength = 256;
+
+    // Use PBKDF2 with HMAC SHA-256 for hashing the password
+
+    PBEKeySpec spec = new PBEKeySpec(password.toCharArray(), salt, iterations, keyLength);
+
+    // Get the instance of the SecretKeyFactory for PBKDF2 with HMAC SHA-256
+
+    SecretKeyFactory skf = SecretKeyFactory.getInstance("PBKDF2WithHMACSHA256");
+
+    // Generate the password hash
+
+    byte[] hash = skf.generateSecret(spec).getEncoded();
+
+    // Clear the password from the specification
+
+    spec.clearPassword();
+
+    // Encode the salt and hash for storage
+    String encodedSalt = Base64.getEncoder().encodeToString(salt);
+    String encodedHash = Base64.getEncoder().encodeToString(hash);
+
+    // Return the iterations, encoded salt and hash concatenated for storage
+    return iterations + ":" + encodedSalt + ":" + encodedHash;
 }
