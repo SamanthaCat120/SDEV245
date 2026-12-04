@@ -9,7 +9,28 @@
 
 # corrected code
 
-@app.route('/account/<user_id>')
+from flask import jsonify
+from flask_login import current_user
+
+@app.route('/account/<int:user_id>')
 def get_account(user_id):
+    # Make sure user is authenticated
+    if not current_user.is_authenticated:
+        return jsonify({'error': 'Unauthorized access'}), 401
+
+    # Validate the user ID
+    if user_id <= 0:
+        return jsonify({'error': 'Invalid user ID'}), 400
+
+    # Make sure user is authorized to access the requested resource
+    if current_user.id != user_id:
+        return jsonify({'error': 'Forbidden access'}), 403
+
+    # Retrieve the user from the database
     user = db.query(User).filter_by(id=user_id).first()
-    return jsonify(user.to_dict())  
+
+    # Make sure the user exists
+    if user is None:
+        return jsonify({'error': 'User not found'}), 404
+
+    return jsonify(user.to_dict())
