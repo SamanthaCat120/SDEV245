@@ -7,7 +7,17 @@
 
 # Corrected code snippet
 
-import hashlib
+from argon2 import PasswordHasher
+from argon2.low_level import Type
 
 def hash_password(password):
-    return hashlib.sha1(password.encode()).hexdigest()
+    # Use a secure hashing algorithm, Argon2id
+    ph = PasswordHasher(
+        time_cost=2,  # Number of iterations
+        memory_cost=19456,  # Memory cost in kibibytes (19 MiB)
+        parallelism=1,  # Degree of parallelism
+        hash_len=32,  # Length of the hash
+        salt_len=16,  # Length of the salt
+        type=Type.ID  # specify Argon2id
+    )
+    return ph.hash(password)
