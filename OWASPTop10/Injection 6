@@ -10,10 +10,29 @@
 
 // Corrected code snippet:
 
+// Use allowlist input validation to prevent NoSQL injection
+
+const Joi = require('joi');
+
 app.get('/user', (req, res) => {
-    // Directly trusting query parameters can lead to NoSQL injection
-    db.collection('users').findOne({ username: req.query.username }, (err, user) => {
-        if (err) throw err;
+    // Validate query parameters
+    const { error, value } = Joi.object({
+        username: Joi.string().alphanum().max(30).required()
+    }).validate(req.query);
+
+    if (error) {
+        return res.status(400).json({ error: error.details[0].message });
+    }
+    // Query the database using the validated input
+
+    db.collection('users').findOne({ username: value.username }, (err, user) => {
+
+        // check for database errors
+        if (err) return res.status(500).json({ error: 'Internal server error' });
+
+        // make sure user exists
+        if (!user) return res.status(404).json({ error: 'User not found' });
+
         res.json(user);
     });
 });
