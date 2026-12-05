@@ -6,6 +6,21 @@
 
 # Corrected code snippet:
 
+import requests
+
+# Use a whitelist of allowed URLs to prevent SSRF attacks while not allowing redirects
+
+allowed_urls = [
+    "https://api.example.com/data",
+    "https://api.example.com/users"
+]
 url = input("Enter URL: ")
-response = requests.get(url)
-print(response.text)
+if url not in allowed_urls:
+    print("Invalid URL")
+else:
+    try:
+        response = requests.get(url, timeout=10, allow_redirects=False)
+        response.raise_for_status()
+        print(response.text)
+    except requests.RequestException as exc:
+        print(f"Request failed: {exc}")
