@@ -4,4 +4,6 @@
 
 <!-- Corrected code snippet: -->
 
-<script src="https://cdn.example.com/lib.js"></script>
+# Use a Subresource Integrity (SRI) hash to ensure the integrity of the external script
+
+<script src="https://cdn.example.com/lib.js" integrity="sha384-BASE64_ENCODED_HASH" crossorigin="anonymous"></script>
