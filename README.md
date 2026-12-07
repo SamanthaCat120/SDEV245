@@ -32,3 +32,6 @@ Integrity is verified by the comparison of the originally hashed message and the
 ### Entropy and Key Generation
 
 The program creates a random nonce of length 12 bytes using os.urandom(). Use of a different nonce each time the encryption function is called ensures the same message is not encrypted in the same way each time.
+
+## Project 5 - See README file in OWASPTop10 folder
+[View OWASP Top 10 Assignment](./OWASPTop10/README.md)
