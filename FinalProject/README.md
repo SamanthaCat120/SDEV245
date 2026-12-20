@@ -60,6 +60,7 @@ The program displays any potential secrets found and provides a summary of the t
 | --- | --- | --- |
 | Individual file | Detect and report secrets | Passed |
 | Directory | Scan multiple files | Passed |
+| Individual regex patterns | Detect all seven types of secrets using fabricated credentials | Passed |
 | Clean file | Report zero secrets | Passed |
 | Invalid path | Display an error message | Passed |
 
