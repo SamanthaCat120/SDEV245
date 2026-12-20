@@ -1,0 +1,3 @@
+Hello, World!
+This file contains no hardcoded credentials.
+username = "student"
