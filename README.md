@@ -35,3 +35,6 @@ The program creates a random nonce of length 12 bytes using os.urandom(). Use of
 
 ## Project 5 - See README file in OWASPTop10 folder
 [View OWASP Top 10 Assignment](./OWASPTop10/README.md)
+
+## Final Project
+[Secret Scanner](FinalProject/README.md)
